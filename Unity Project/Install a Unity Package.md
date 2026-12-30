@@ -1,12 +1,28 @@
-# Install a Unity Package
+# Install a Unity package
 
-Open your Unity 6.3 project with internet access. This workflow installs a package from the Unity Registry.
+[Handbook](../README.md) / Unity Project
 
-1. Open **Window → Package Management → Package Manager**.
-2. Select **Unity Registry** in the navigation panel. Type the package's display name in the search box (for example, `Cinemachine`).
-3. Select the matching package. Check its name and version in the details panel, then click **Install**.
-4. Wait for installation and script compilation to finish.
+Open the target project in its matching Editor. Use the Editor’s Package Manager to add a feature to this project. For platform support such as **Web Build Support**, use [Unity Hub’s Editor modules](Create%20a%20WebGL%20Build.md) instead.
 
-**Verify** · Select **In Project** in Package Manager and search for the same name. Select the package to see its installed version.
+## Choose the source
 
-[Unity registry package installation](https://docs.unity3d.com/6000.3/Documentation/Manual/upm-ui-install.html)
+Open **Window → Package Management → Package Manager** in Unity 6. Start with **In Project** and search by name. If the package is already installed at a compatible version, you’re done.
+
+| Where the package comes from | Choose |
+| --- | --- |
+| A Unity feature such as Cinemachine | **Unity Registry** |
+| A configured third-party registry | **My Registries** |
+| An Asset Store purchase | **My Assets**, then download and import the required assets |
+| An external package supplied by a trusted maintainer | Use the **+** menu and the maintainer’s instructions for a Git URL or local package. Prefer a pinned release for shared work. |
+
+## Install from Unity Registry
+
+1. With internet access, select **Unity Registry** and search for the display name, for example `Cinemachine`.
+2. Select the package. Read the description and check compatibility with your Editor. Prefer the recommended compatible version for new work. Match the required version for an existing project or tutorial. A major update may change how scripts work.
+3. Click **Install**. Wait for dependencies, imports and script compilation to finish. Import optional samples only if you want the example content.
+
+**Verify** under **In Project** that the name and version match. Check the Console for new errors and test the feature. If a package is missing, clear search filters and check the selected source, network and Editor compatibility.
+
+For a Git project, review changes to `Packages/manifest.json` and `Packages/packages-lock.json`. Commit applicable changes together so other contributors can restore the same packages. Check for machine-specific local paths before sharing.
+
+[Package Manager](https://docs.unity3d.com/6000.4/Documentation/Manual/upm-ui.html) · [Registry installation](https://docs.unity3d.com/6000.3/Documentation/Manual/upm-ui-install.html)
