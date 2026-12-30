@@ -19,4 +19,6 @@
 
 **Check** the Console for errors. Press **Play** to test, then again to stop.
 
+**Next** — For a new local project, [configure Git and save the first commit](Configure%20Git%20for%20Unity.md) before editing scenes. Open `D:\Games\Orbit`, the folder with `Assets`, `Packages` and `ProjectSettings`.
+
 [Unity Hub project creation](https://docs.unity.com/en-us/hub/project-create) · [Unity releases](https://unity.com/releases)

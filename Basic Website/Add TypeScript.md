@@ -1,6 +1,10 @@
 # Add TypeScript to Next.js
 
-[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) beside **package.json**. Already have working `.tsx` pages and `tsconfig.json`? Skip setup.
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) in your app folder. Replace the path. Already have working `.tsx` pages and `tsconfig.json`? Skip setup.
+
+```bat
+cd /d "D:\Projects\my-site" && dir package.json
+```
 
 ## 1. Rename one file
 
@@ -39,5 +43,12 @@ npm run build
 ```
 
 Fix reported errors. If the build skips type checks, run the project’s type-check script or `npx tsc --noEmit` with TypeScript installed. Leave generated `next-env.d.ts` ignored.
+
+<details>
+<summary>Quick editor check</summary>
+
+In the renamed file, temporarily enter `const count: number = "one"`. Expect a type error. Change `"one"` to `1` to clear the type mismatch, then remove the test line.
+
+</details>
 
 [Next.js TypeScript setup](https://nextjs.org/docs/app/api-reference/config/typescript)

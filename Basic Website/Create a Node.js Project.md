@@ -4,10 +4,10 @@
 
 ## 1. Open the project folder
 
-With [Node.js LTS](https://nodejs.org/en/download) installed, start [Command Prompt](../Using%20the%20Terminal.md) in the **parent folder**. Skip this block if your folder already exists and you’re inside it.
+With [Node.js LTS](https://nodejs.org/en/download) installed, start [Command Prompt](../Using%20the%20Terminal.md) in the **parent folder**. Replace the path and name. Already inside the project? Skip this block.
 
 ```bat
-mkdir my-node-project && cd my-node-project
+cd /d "D:\Projects" && mkdir my-node-project && cd my-node-project
 ```
 
 ## 2. Create package.json
@@ -35,7 +35,20 @@ npm pkg set private=true --json
 
 </details>
 
-## 3. Test a script
+## 3. Ignore local files
+
+Create or edit `.gitignore` beside `package.json`. Add missing lines and keep existing rules.
+
+```gitignore
+node_modules/
+.env
+.env.*
+!.env.example
+```
+
+Only put placeholders in `.env.example`. [Check ignore rules before committing](../GitHub%20Basics/Publish%20an%20Existing%20Folder.md#2-commit-your-files).
+
+## 4. Test a script
 
 Create `index.js` beside `package.json`. Paste into the **file**.
 
@@ -49,6 +62,6 @@ Back in the **terminal**, run the script.
 node index.js
 ```
 
-**Check** for `Hello from Node`.
+**Check** for `Hello from Node`. [Add a package](Install%20Dependencies.md#2-add-a-package) when needed.
 
 [npm init](https://docs.npmjs.com/cli/v11/commands/npm-init) · [Package settings](https://docs.npmjs.com/cli/v11/configuring-npm/package-json) · [Node.js modules](https://nodejs.org/api/packages.html)

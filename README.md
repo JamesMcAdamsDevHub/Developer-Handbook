@@ -2,6 +2,8 @@
 
 [Windows terminal basics](Using%20the%20Terminal.md) · Use **Command Prompt** unless labeled otherwise. Replace example names and paths. Copy one block at a time. Stop on unexpected errors.
 
+**First time here?** [Check your tools](Using%20the%20Terminal.md#first-time-setup) → [open the right folder](Using%20the%20Terminal.md#1-pick-the-folder).
+
 ## GitHub
 
 | I have… | Start here |
@@ -23,15 +25,19 @@ git status -sb
 git remote -v
 ```
 
+**“Not a git repository”** — start with the local files row that applies. No remote output means none is configured.
+
 ## Web development
 
 - **New project** — [Next.js website](Basic%20Website/Create%20a%20Next.js%20Project.md) or [Node.js script or backend](Basic%20Website/Create%20a%20Node.js%20Project.md). Pick one.
 - **Existing project** — [Install dependencies](Basic%20Website/Install%20Dependencies.md) → [Run and build](Basic%20Website/Run%20and%20Build%20a%20Project.md)
 - **Optional Next.js features** — [TypeScript](Basic%20Website/Add%20TypeScript.md) · [Tailwind CSS](Basic%20Website/Add%20Tailwind%20CSS.md)
 
+**Missing `package.json`?** [Find the app folder](Basic%20Website/Run%20and%20Build%20a%20Project.md#1-check-available-scripts).
+
 ## Unity
 
 1. [Create or open a project](Unity%20Project/Create%20a%20Unity%20Project.md)
 2. [Configure Git for Unity](Unity%20Project/Configure%20Git%20for%20Unity.md)
-3. [Install a package](Unity%20Project/Install%20a%20Unity%20Package.md)
+3. [Install a package](Unity%20Project/Install%20a%20Unity%20Package.md) if needed
 4. [Build for the browser](Unity%20Project/Create%20a%20WebGL%20Build.md)

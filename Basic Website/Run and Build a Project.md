@@ -1,14 +1,31 @@
 # Run and build a project
 
-[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) beside **package.json**. [Install dependencies](Install%20Dependencies.md) if needed.
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) in your app folder. Replace the path. [Install dependencies](Install%20Dependencies.md) if needed.
+
+```bat
+cd /d "D:\Projects\my-site" && dir package.json
+```
 
 ## 1. Check available scripts
+
+<details>
+<summary>Missing package.json or ENOENT?</summary>
+
+Run `dir`. If the app is in `web`, enter it first.
+
+```bat
+cd web && dir package.json
+```
+
+</details>
+
+Once you see `package.json`, list the available scripts.
 
 ```bat
 npm run
 ```
 
-Use only scripts listed by your project. The examples below use standard Next.js scripts. A simple Node.js script may only need `node index.js`.
+**Missing script: dev** — check the folder and choose a listed script. The examples below use standard Next.js scripts. A simple Node.js script may only need `node index.js`.
 
 ## 2. Develop locally
 

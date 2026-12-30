@@ -1,8 +1,16 @@
 # Undo an accidental nested clone
 
-[Handbook](../README.md) · Start in the **outer repo**. Replace `Developer Handbook` with the folder named in the warning.
+[Handbook](../README.md) · Start in the **outer repo**. Replace the outer path and use the folder named in the warning in place of `Developer Handbook`.
 
 ## 1. Confirm the problem
+
+For `warning: adding embedded git repository: Developer Handbook`, open the outer folder in [Command Prompt](../Using%20the%20Terminal.md).
+
+```bat
+cd /d "D:\Projects\My Project" && git rev-parse --show-toplevel
+```
+
+Check the printed root before inspecting the inner folder.
 
 ```bat
 git status
@@ -43,6 +51,6 @@ git status
 git diff --cached --stat
 ```
 
-**Check** the nested entry is gone and the backup opens. Then [connect the outer repo](Connect%20to%20an%20Existing%20Remote.md).
+**Check** the nested entry is gone and the backup opens. [Commit in the outer repo](Commit%20and%20Push%20Changes.md) or [connect it](Connect%20to%20an%20Existing%20Remote.md) if needed.
 
 [Git add](https://git-scm.com/docs/git-add) · [Git restore](https://git-scm.com/docs/git-restore) · [Git rm](https://git-scm.com/docs/git-rm)

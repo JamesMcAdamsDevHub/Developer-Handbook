@@ -1,10 +1,14 @@
 # Install dependencies
 
-[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) beside **package.json**. Use these commands for trusted npm projects. Follow the project README for pnpm, Yarn or Bun.
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) in your app folder. Replace the path. Use these commands for trusted npm projects. Follow the project README for pnpm, Yarn or Bun.
 
-## Restore a project
+```bat
+cd /d "D:\Projects\my-site" && dir package.json
+```
 
-Choose **one**.
+## 1. Restore a project
+
+Choose **one**, then verify in step 3. For a new package, skip to step 2.
 
 **Matching package-lock.json** — best for a fresh clone. Replaces `node_modules` with locked versions.
 
@@ -20,7 +24,7 @@ npm install
 
 If `npm ci` reports a mismatch, check the branch and project settings before updating the lockfile.
 
-## Add a package
+## 2. Add a package
 
 Replace `PACKAGE_NAME`. Choose **one**.
 
@@ -38,11 +42,13 @@ npm install --save-dev PACKAGE_NAME
 
 For a specific version, use `PACKAGE_NAME@1.2.3`. Add `--save-exact` to pin it.
 
-## Verify
+## 3. Verify
 
 ```bat
 npm ls --depth=0
 ```
+
+**Check** for the expected packages and versions. Review `npm warn` messages even if installation finished. For `npm error`, resolve the reported problem before continuing.
 
 [Run the project](Run%20and%20Build%20a%20Project.md). Commit intentional changes to `package.json` and `package-lock.json` together. Ignore `node_modules/`.
 

@@ -21,14 +21,23 @@ In **Unity Hub → Installs**, find the project’s exact Editor version. Choose
 2. Choose **Add Open Scenes** or drag scenes into the list.
 3. Enable the scenes you need. Move the starting scene to the first enabled position.
 
-## 3. Build
+## 3. Build and test
 
 - **Build And Run** — recommended first test. Starts a local server.
 - **Build** — writes files for hosting.
 - **Development Build** — enable for debugging, clear for release.
 
-Choose an empty output folder such as `Builds\Web` outside `Assets`.
+Choose an empty output folder such as `Builds\Web` outside `Assets`. Keep the entire output together.
 
-**Check** for `index.html` and `Build/`. Test the opening scene at the local server URL. Double-clicking the HTML file can fail. Hosting requires the full output and compatible compression settings.
+**Check** that `index.html` and `Build/` were created. With **Build And Run**, confirm the first scene loads and responds in the browser.
+
+<details>
+<summary>Blank page or loading error?</summary>
+
+1. Use the server URL from **Build And Run**. Opening `index.html` directly can fail.
+2. Open **F12 → Console** and check the first error.
+3. **404** — verify the requested file exists at that path. **Compression error on a host** — [match the server settings to the build](https://docs.unity3d.com/6000.4/Documentation/Manual/webgl-deploying.html).
+
+</details>
 
 [Web build settings](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/building-distribution/web-build-settings) · [Unity 6.2 scene list](https://docs.unity3d.com/6000.2/Documentation/Manual/build-profile-scene-list.html) · [Unity 6.4 scene list](https://docs.unity3d.com/6000.4/Documentation/Manual/build-profile-scene-list.html) · [Build output](https://docs.unity3d.com/6000.3/Documentation/Manual/webgl-building.html)

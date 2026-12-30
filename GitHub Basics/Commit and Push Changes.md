@@ -1,15 +1,15 @@
 # Commit and push changes
 
-[Handbook](../README.md) · [Command Prompt](../Using%20the%20Terminal.md) inside your **connected repo**.
+[Handbook](../README.md) · [Command Prompt](../Using%20the%20Terminal.md) · Replace the path with your connected repo’s root. For GitHub Desktop, expand the last section.
 
 ## 1. Check the branch and files
 
 ```bat
-git status -sb
+cd /d "D:\Projects\My Project" && git status -sb
 git remote -v
 ```
 
-Check the push URL. No remote? [Publish a folder](Publish%20an%20Existing%20Folder.md) or [connect an existing repo](Connect%20to%20an%20Existing%20Remote.md).
+**Check** the branch and push URL. `??` means untracked. For tracked files, the left column shows staged changes and the right shows unstaged changes. No remote? [Publish a folder](Publish%20an%20Existing%20Folder.md) or [connect an existing repo](Connect%20to%20an%20Existing%20Remote.md).
 
 ## 2. Choose what to stage
 
@@ -31,7 +31,7 @@ git add .
 git diff --cached
 ```
 
-Press **Q** to exit. If the selection looks right, replace the message and save locally.
+Press **Q** to exit. A commit includes **everything staged**. Empty diff? Check `git status -sb`. If the selection looks right, replace the message and save locally.
 
 ```bat
 git commit -m "Clarify the installation steps"
@@ -70,6 +70,5 @@ git push -u origin HEAD
 3. Enter a summary → **Commit** → **Push origin** or **Publish branch**.
 
 </details>
-
 
 [Review changes](https://git-scm.com/docs/git-diff) · [Git push](https://git-scm.com/docs/git-push) · [Desktop commits](https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop)

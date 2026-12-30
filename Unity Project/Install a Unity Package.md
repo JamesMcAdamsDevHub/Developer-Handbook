@@ -2,7 +2,7 @@
 
 [Handbook](../README.md) · Open the target project in Unity 6.
 
-## Install from Unity Registry
+## 1. Install from Unity Registry
 
 1. **Window → Package Management → Package Manager**.
 2. Search **In Project** first. Already have the right version? Stop here.
@@ -10,9 +10,23 @@
 4. Choose the version required by your project or the recommended compatible release.
 5. Click **Install**. Wait for compilation. Import samples only if you need examples.
 
-**Check** the version under **In Project** and look for Console errors. For Git, review changes to `Packages/manifest.json` and `Packages/packages-lock.json` together.
+## 2. Verify
 
-## Other sources
+Check the version under **In Project** and look for Console errors. For Git, review changes to `Packages/manifest.json` and `Packages/packages-lock.json` together.
+
+<details>
+<summary>Change or remove a registry package</summary>
+
+Select the package under **In Project**. Check dependencies first.
+
+- [Switch versions](https://docs.unity3d.com/6000.4/Documentation/Manual/upm-ui-update.html) — **Version History** → find the version → **Update**.
+- [Remove a direct dependency](https://docs.unity3d.com/6000.4/Documentation/Manual/upm-ui-remove.html) — **Remove** → confirm if prompted.
+
+Wait for compilation and check the Console again.
+
+</details>
+
+### Other sources
 
 | Need | Choose |
 | --- | --- |

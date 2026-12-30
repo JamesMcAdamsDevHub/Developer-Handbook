@@ -16,7 +16,11 @@ Already have files? [Publish the existing folder](Publish%20an%20Existing%20Fold
 
 ## 2. Pick one method
 
-**GitHub CLI** — [sign in](../Using%20the%20Terminal.md#git-setup-only-as-needed). Start in the **parent folder**, outside another repo. Replace `my-project` with an unused name.
+**GitHub CLI** — [sign in](../Using%20the%20Terminal.md#git-setup-only-as-needed). Start in the **parent folder**, outside another repo. Replace the path and choose an unused name.
+
+```bat
+cd /d "D:\Projects" && dir
+```
 
 This creates a **public** repo and downloads it. Replace `--public` with `--private` for restricted access.
 
