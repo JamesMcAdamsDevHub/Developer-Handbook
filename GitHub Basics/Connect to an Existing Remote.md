@@ -1,89 +1,116 @@
 # Connect to an existing remote
 
-[Handbook](../README.md) / GitHub Basics
-
-Use this when **both your folder and the GitHub repository exist**. A remote is a saved URL. Adding it alone leaves your files and GitHub unchanged.
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) **inside your project**. The GitHub repo already exists.
 
 ## 1. Check both sides
 
-On GitHub, check the owner, visibility and files. An empty repo shows setup instructions. **A README, license or .gitignore means GitHub already has a commit.** Copy the HTTPS URL from **Code** or the empty repo’s setup page. Use SSH instead if you have an SSH key configured.
+```bat
+git rev-parse --show-toplevel
+git status -sb
+git remote -v
+```
 
-In [Command Prompt](../Using%20the%20Terminal.md), start **inside the local project**. Run `git rev-parse --show-toplevel`. If it prints a parent folder, stop and confirm which project you want to publish. If it prints your project folder, use `git log -1 --oneline` to check for a local commit. A folder without Git or a repo that says it has no commits yet belongs in one of the first two rows.
+If the root is a parent folder, **stop**. If you have local commits, continue to step 2.
 
-| Local folder | GitHub | What to do |
-| --- | --- | --- |
-| No local commits | Empty | [Initialize and commit your files](Publish%20an%20Existing%20Folder.md#1-check-the-existing-folder), then return to step 2 here. |
-| No local commits | Already has files | [Clone](Clone%20a%20Repository.md) into a separate sibling folder. Copy only the project files you need into that copy, comparing same-named files first. Leave `.git`, secrets and generated files behind. [Commit and push](Commit%20and%20Push%20Changes.md) from the clone. |
-| Local commits | Empty or populated | Continue below to keep your local history. |
+**No local commits yet?**
+
+- **GitHub empty** — [initialize and commit locally](Publish%20an%20Existing%20Folder.md#1-check-the-existing-folder), then return here before publishing.
+- **GitHub has files** — [clone into a separate folder](Clone%20a%20Repository.md). Copy your files into that clone, comparing duplicates. Leave behind `.git`, secrets and generated files. [Commit and push](Commit%20and%20Push%20Changes.md) there.
 
 ## 2. Set the destination once
 
+**No `origin`?** Replace the entire URL with the one from GitHub → **Code → HTTPS** or the empty repo’s setup page.
+
 ```bat
-git status --short --branch
-git branch --show-current
+git remote add origin https://github.com/OWNER/REPO.git
+```
+
+If `origin` already exists, skip that command. Check both URLs before continuing.
+
+```bat
 git remote -v
 ```
 
-The examples use `main` for both branches. For an empty remote, substitute your current branch name in step 4. If both sides use `master`, substitute it throughout. If the names differ, decide whether to keep separate branches. For example, to match a remote `main`, you can rename your current local branch with `git branch -m main` if no local `main` exists. If no branch name prints, switch to the intended branch before pushing.
+<details>
+<summary>Origin points somewhere else</summary>
 
-- **No `origin`** — Replace the example URL and run `git remote add origin https://github.com/OWNER/REPO.git`.
-- **Correct `origin`** — Skip adding it. Check both the fetch and push entries.
-- **Different `origin`** — Check that you’re in the right folder. To keep two destinations, add the new URL under another name with `git remote add github https://github.com/OWNER/REPO.git` and use `github` in place of `origin` below. Use `git remote set-url origin https://github.com/OWNER/REPO.git` only if you intend to replace the old link.
+Check your folder first. To keep the old connection, add a second remote and use `github` instead of `origin` below.
 
 ```bat
-git remote -v
-git fetch origin
-git branch -r
+git remote add github https://github.com/OWNER/REPO.git
 ```
 
-Fetch updates your local view of GitHub without changing your working files. If it fails, check the URL and your access. An error is not proof the remote is empty.
-
-## 3. Choose the matching case
-
-**Empty GitHub repository.** If GitHub shows no commits and fetch succeeds with no branches for this remote, go to step 4.
-
-**GitHub already has commits.** Confirm the target branch in `git branch -r`. Review the two histories before merging. Start with a clean working tree. Commit intended edits or set unfinished work aside first.
+Only to replace the old connection, use this instead.
 
 ```bat
-git log --oneline --graph --decorate --all -15
-git diff --stat HEAD origin/main
+git remote set-url origin https://github.com/OWNER/REPO.git
+```
+
+</details>
+
+## 3. Check the remote
+
+```bat
+git fetch origin && git branch -r
+```
+
+**Fetch failed?** Check access and URL. **Empty repo?** Go to step 4.
+
+**Even one README counts as history.** If GitHub has commits, expand the steps below before pushing.
+
+<details>
+<summary>GitHub already has files — compare and combine histories</summary>
+
+Start with a clean working tree. These examples use `main` on both sides. Substitute the actual target branch in `origin/main`.
+
+```bat
+git status -sb
+git log --oneline --graph --all -12
 git merge-base HEAD origin/main
 ```
 
-- **A commit ID prints.** The branches share history. Run `git merge --ff-only origin/main`. If it succeeds or says you’re up to date, continue to step 4. If the branches diverged, review `git log --left-right --oneline HEAD...origin/main`. On your own branch, use `git merge origin/main` if you want to combine both sets of changes. For a shared branch, follow the team’s merge or pull request process.
-- **No ID prints, both branches exist and you initialized them separately.** Use the next section only if you confirmed these are two histories for the same project. An error or a shallow clone warrants further checking.
+**A commit ID prints** — the branches share history. Try a fast-forward.
 
-### Both sides started independently
+```bat
+git merge --ff-only origin/main
+```
 
-For example, your local handbook has a full README and GitHub has its own starter README. Confirm the destination again. Save a local branch pointing to your current commit, using an unused name. Then combine the two histories for review.
+If successful, go to step 4. If both branches advanced, review the graph. Use a [pull request](Create%20and%20Merge%20a%20Branch.md) or, for a personal branch, `git merge origin/main` to combine changes.
+
+**No ID and no error** — only proceed if you created the two histories independently for this same project. Save a backup branch first. Stop if the name is taken.
 
 ```bat
 git branch before-connect
+```
+
+```bat
 git merge --allow-unrelated-histories --no-commit origin/main
 git status
 ```
 
-### Resolve a conflict or finish a pending merge
-
-If Git reports a conflict, open each conflicted text file. In a normal merge, the lines between `<<<<<<< HEAD` and `=======` are local, and the lines below `=======` up to `>>>>>>>` are incoming. Keep the intended content from either or both versions, remove the marker lines and save. Stage each resolved file, for example `git add -- "README.md"`. You can cancel an in-progress merge with `git merge --abort` if you started clean.
+**If a merge is pending**, resolve conflicts in each listed file. Keep the intended text, remove marker lines and stage each resolution, e.g. `git add -- "README.md"`. To cancel the pending merge, use `git merge --abort`.
 
 ```bat
-git diff --cached --stat
-git diff --cached
 git status
+git diff --cached
 ```
 
-Once all conflicts are resolved and Git says the merge is still in progress, run `git commit -m "Combine local and GitHub project history"`. If the merge failed to start, investigate the error first.
+Only commit if all conflicts are resolved and the merge is still pending.
 
-## 4. Publish the current branch
+```bat
+git commit -m "Combine local and GitHub histories"
+```
 
-Check the commits and files for secrets and confirm write access. This sends local `main` and sets its upstream, the branch Git uses for future pushes and pulls.
+</details>
+
+## 4. Push
+
+Confirm the branch, destination and history are safe to share. Replace `main` with your current branch. If the remote has a different branch name, confirm where you want to publish first.
 
 ```bat
 git push -u origin main
-git status --short --branch
 ```
 
-**Verify** that `main...origin/main` shows no ahead or behind count and GitHub shows the expected files and commit. If GitHub rejects a push because the remote moved, fetch again and review step 3. Avoid force-pushing over another history. For a protected branch, [use a pull request](Create%20and%20Merge%20a%20Branch.md).
+**Check** the latest commit on GitHub. If rejected, fetch again and review step 3. Avoid force-pushing.
 
 [Managing remotes](https://docs.github.com/en/get-started/git-basics/managing-remote-repositories) · [Git merge](https://git-scm.com/docs/git-merge) · [Git merge-base](https://git-scm.com/docs/git-merge-base)

@@ -1,30 +1,48 @@
 # Run and build a project
 
-[Handbook](../README.md) / Basic Website
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) beside **package.json**. [Install dependencies](Install%20Dependencies.md) if needed.
 
-Open [Command Prompt](../Using%20the%20Terminal.md) in the app folder containing `package.json`. [Install dependencies](Install%20Dependencies.md) if needed. Check the README for required environment variables and keep local credentials out of Git.
+## 1. Check available scripts
 
-## Check which commands exist
+```bat
+npm run
+```
 
-Run `npm run` to list the project’s scripts. Read their definitions in `package.json` before running an unfamiliar project. Script names are chosen by the project. Use only the ones it provides.
+Use only scripts listed by your project. The examples below use standard Next.js scripts. A simple Node.js script may only need `node index.js`.
 
-| Goal | Common npm command | Standard Next.js script |
-| --- | --- | --- |
-| Edit with live updates | `npm run dev` | `next dev` |
-| Check for lint issues if configured | `npm run lint` | Often `eslint` |
-| Produce optimized output | `npm run build` | `next build` |
-| Serve a completed production build locally | `npm start` | `next start` |
+## 2. Develop locally
 
-A simple Node.js script may only need `node index.js`. For a project with a `preview` script, check whether its instructions call for `npm run preview` after a build. A missing script is a reason to check the folder and README.
+```bat
+npm run dev
+```
 
-## Work on a Next.js site
+Open the printed URL. Save an edit and check the page updates. **Ctrl+C** stops the server.
 
-Run `npm run dev`. Open the URL printed in the terminal, edit a page and save it. The browser should update. Keep the server running while you work. Use **Ctrl+C** in that terminal to stop it. If the port is busy, use the alternate URL shown or choose one with `npm run dev -- --port 3001`.
+<details>
+<summary>Next.js port already in use?</summary>
 
-## Test a production build when needed
+Choose another port.
 
-Stop the dev server first. Run `npm run build` and read the first error if it fails. Only after a successful build, run `npm start` if the project uses `next start`. A static export uses a static file server for its output instead.
+```bat
+npm run dev -- --port 3001
+```
 
-**Verify** that the expected pages load at the printed address. Rebuild after changes to test new production output. Press **Ctrl+C** to stop. Building locally doesn’t publish the site.
+</details>
+
+## 3. Optional production test
+
+Stop the dev server first.
+
+```bat
+npm run build
+```
+
+After a successful build, run this if `start` uses `next start`.
+
+```bat
+npm start
+```
+
+**Check** the printed URL. Rebuild after edits. This runs locally. For a static export, serve the output folder instead.
 
 [npm scripts](https://docs.npmjs.com/cli/v11/commands/npm-run) · [Next.js commands](https://nextjs.org/docs/app/api-reference/cli/next) · [Static exports](https://nextjs.org/docs/app/guides/static-exports)

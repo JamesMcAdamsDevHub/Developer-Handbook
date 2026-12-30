@@ -1,39 +1,48 @@
-# Fix an embedded repository warning
+# Undo an accidental nested clone
 
-[Handbook](../README.md) / GitHub Basics
+[Handbook](../README.md) · Start in the **outer repo**. Replace `Developer Handbook` with the folder named in the warning.
 
-`warning: adding embedded git repository` means Git found another repository inside the one you’re staging. A normal clone of the outer project won’t include the inner files. **Pause before committing.** A staged entry hasn’t been published.
-
-## Check which folder is which
-
-Start in the **outer** project. This example uses an inner folder named `Developer Handbook`. Replace that name everywhere with the path in your warning.
+## 1. Confirm the problem
 
 ```bat
-git rev-parse --show-toplevel
 git status
 git ls-files --stage -- "Developer Handbook"
-git -C "Developer Handbook" rev-parse --show-toplevel
-git -C "Developer Handbook" status --short --branch
+git -C "Developer Handbook" status -sb
 git -C "Developer Handbook" remote -v
 ```
 
-Two different roots and an entry starting with `160000` mean the outer repo records a reference to an inner commit. Save the inner remote URL if it’s the destination you meant to use. If the project intentionally uses a submodule, follow its [submodule instructions](https://git-scm.com/docs/git-submodule) instead.
+Continue only for an accidental staged **new file** with one `160000` entry. This is a reference to the inner commit. Stop if already committed or an intentional [submodule](https://git-scm.com/docs/git-submodule).
 
-## Undo only an accidental new entry
+## 2. Unstage only the reference
 
-Use this if the outer `git status` shows the folder as a staged **new file**. If it was already committed, first review `git log -- "Developer Handbook"` and the project’s `.gitmodules` file, if present. The steps below address the uncommitted case.
+**Outer repo already has commits**
 
-- If the outer repo has commits, run `git restore --staged -- "Developer Handbook"`.
-- Before the outer repo’s first commit, confirm that `git status` says **No commits yet** and the exact path has a single `160000` entry. Only in that case, use `git rm --cached -f -- "Developer Handbook"`. Git can refuse to unstage this reference without `-f` because there’s no first commit to compare against. **Keep `--cached`** so only the staged reference is removed and the folder stays on disk.
+```bat
+git restore --staged -- "Developer Handbook"
+```
 
-Run `git status` again. The folder may appear as untracked. **Running `git add .` now would stage it again.**
+<details>
+<summary>Outer repo says “No commits yet” — use this instead</summary>
 
-## Keep the right copy
+Confirm the exact `160000` entry above. Git may require `-f` before the first commit. **Keep `--cached`** to leave files on disk.
 
-- **Accidental clone.** In File Explorer, move the entire inner folder, including its hidden `.git`, to a new location outside the outer project. For example, move `D:\Projects\Developer Handbook\Developer Handbook` to `D:\Projects\Handbook backup`. Keep it until you have checked both copies. [Connect the outer project to GitHub](Connect%20to%20an%20Existing%20Remote.md).
-- **Independent project.** Keep it in a sibling folder, or add its exact directory path to the outer `.gitignore` if it must stay nested and untracked.
-- **Files belong in the outer project.** Keep the inner repo as a separate backup. Copy only the wanted files back, excluding its `.git` and local-only files. This copies the current contents without importing their commit history.
+```bat
+git rm --cached -f -- "Developer Handbook"
+```
 
-**Verify** with `git status` and `git diff --cached --stat` in the outer repo. The accidental entry should be gone and any other staged edits should remain. Check that the moved copy still opens with its files and history.
+</details>
+
+## 3. Move the duplicate
+
+1. Save the inner remote URL. In File Explorer, move the **whole inner folder**, including hidden `.git`, outside the outer repo. Keep it as a backup.
+2. If you need its files, copy only the wanted content back, excluding `.git` and secrets.
+3. Check the outer repo before using `git add .` again.
+
+```bat
+git status
+git diff --cached --stat
+```
+
+**Check** the nested entry is gone and the backup opens. Then [connect the outer repo](Connect%20to%20an%20Existing%20Remote.md).
 
 [Git add](https://git-scm.com/docs/git-add) · [Git restore](https://git-scm.com/docs/git-restore) · [Git rm](https://git-scm.com/docs/git-rm)

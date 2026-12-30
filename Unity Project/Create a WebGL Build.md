@@ -1,33 +1,34 @@
 # Create a WebGL build
 
-[Handbook](../README.md) / Unity Project
+[Handbook](../README.md) · In Unity 6, save the startup scene under `Assets`. Fix Console errors first.
 
-Unity 6 calls the browser target **Web**. Start in the Editor with the project open. Save the startup scene under `Assets` with **File → Save**. Resolve Console compilation errors before building.
+## 1. Select Web
 
-## 1. Select the Web target
+1. **File → Build Profiles**.
+2. Select an existing **Web** profile or choose **Add Build Profile → Web → Add Build Profile**.
+3. Click **Switch Profile** if needed. Wait for imports.
 
-Open **File → Build Profiles**. Reuse an existing **Web** profile if available. Otherwise choose **Add Build Profile → Web** in the Platform Browser, then **Add Build Profile**. Select the profile and click **Switch Profile** if it’s not already active. Allow time for assets to reimport.
+<details>
+<summary>Web support missing?</summary>
 
-If Web support is missing, use **Install with Unity Hub** or open **Hub → Installs** and find the **same Editor version** used by this project. Choose **Add modules** from its management menu and install **Web Build Support**. Reopen the Editor and select Web again. Other installed Editor versions have their own modules.
+In **Unity Hub → Installs**, find the project’s exact Editor version. Choose **Add modules → Web Build Support**. Reopen Unity and select Web again.
 
-## 2. Choose the scenes
+</details>
 
-Use the shared **Scene List** in Build Profiles if all targets launch the same scenes. In versions that show **Add Settings → Scene List** on a custom profile, add that override only if this build needs a different list. If your profile already has its own list, edit that one.
+## 2. Set the startup scene
 
-Drag scenes from the Project window or use **Add Open Scenes**. Check the scenes to include and move the starting scene to the first enabled position. Confirm there are no unintended test scenes ahead of it.
+1. Open **Scene List**. Use the shared list unless Web needs different scenes. For a separate list, use **Add Settings → Scene List** where available.
+2. Choose **Add Open Scenes** or drag scenes into the list.
+3. Enable the scenes you need. Move the starting scene to the first enabled position.
 
-## 3. Choose the output
+## 3. Build
 
-| Goal | Setting |
-| --- | --- |
-| Play locally in a browser | **Build And Run** builds and starts a local server. Best for a first test. |
-| Generate files for a host | **Build** writes the output for you to serve later. |
-| Debug or profile a problem | Enable **Development Build** for extra diagnostics. Clear it for a release build. |
+- **Build And Run** — recommended first test. Starts a local server.
+- **Build** — writes files for hosting.
+- **Development Build** — enable for debugging, clear for release.
 
-Choose a dedicated empty folder such as `Builds\Web` under the Unity project root, outside `Assets`. Use a different folder if you need to preserve a previous build. The standard Unity ignore template excludes `Builds/`.
+Choose an empty output folder such as `Builds\Web` outside `Assets`.
 
-**Verify** that the output includes `index.html` and a `Build` folder. Open the local server URL and check the opening scene, input and browser console. If you chose **Build** only, serve the output over HTTP or use **Build And Run** to preview. Double-clicking `index.html` can fail because of browser restrictions.
-
-A local build doesn’t put the game online. For hosting, upload the complete output together and check that the server supports the build’s compression settings.
+**Check** for `index.html` and `Build/`. Test the opening scene at the local server URL. Double-clicking the HTML file can fail. Hosting requires the full output and compatible compression settings.
 
 [Web build settings](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/building-distribution/web-build-settings) · [Unity 6.2 scene list](https://docs.unity3d.com/6000.2/Documentation/Manual/build-profile-scene-list.html) · [Unity 6.4 scene list](https://docs.unity3d.com/6000.4/Documentation/Manual/build-profile-scene-list.html) · [Build output](https://docs.unity3d.com/6000.3/Documentation/Manual/webgl-building.html)

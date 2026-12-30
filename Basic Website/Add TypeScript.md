@@ -1,26 +1,43 @@
 # Add TypeScript to Next.js
 
-[Handbook](../README.md) / Basic Website
+[Handbook](../README.md) · Open [Command Prompt](../Using%20the%20Terminal.md) beside **package.json**. Already have working `.tsx` pages and `tsconfig.json`? Skip setup.
 
-TypeScript catches many mistakes before you run a page. Keep JavaScript if that’s what the project needs. For a new site, select TypeScript [during creation](Create%20a%20Next.js%20Project.md). For an existing Next.js app, you can migrate one file at a time.
+## 1. Rename one file
 
-## Check the current setup
+Stop the dev server. Rename in place using your editor.
 
-In [Command Prompt](../Using%20the%20Terminal.md), open the folder containing the app’s `package.json`. [Install dependencies](Install%20Dependencies.md) if needed. Run `npm run` to check for `dev` and `build`. If you already have `tsconfig.json` and working `.tsx` pages, skip setup.
+| File contains | Example |
+| --- | --- |
+| JSX | `app/page.jsx` → `app/page.tsx` |
+| Plain code | `lib/format.js` → `lib/format.ts` |
 
-## Convert one file
+## 2. Start Next.js
 
-1. Save or commit current work so you can review the generated changes. Stop any running dev server.
-2. In your editor, rename a single component or page. Use `.tsx` for files containing JSX, such as `src/app/page.jsx` → `src/app/page.tsx`. Use `.ts` for code without JSX, such as `lib/format.js` → `lib/format.ts`. Rename the file in place to avoid duplicate routes.
-3. Run `npm run dev`. Next.js detects TypeScript and can install missing packages and generate `tsconfig.json` and `next-env.d.ts`. Open the affected route. Stop with **Ctrl+C**.
-4. If you had `jsconfig.json`, merge its `compilerOptions.paths` and any required base path into `tsconfig.json`. Check that imports still resolve before removing the old config. Keep existing TypeScript settings you rely on.
+```bat
+npm run dev
+```
 
-## Verify the change
+Open the changed page. Check for `tsconfig.json`, then press **Ctrl+C**.
 
-If Next.js reports missing TypeScript packages instead of installing them, run `npm install --save-dev typescript @types/react @types/node` in the app folder and retry. This can happen in an automated build. Commit the resulting manifest and lockfile changes so the build can install them next time.
+<details>
+<summary>Missing TypeScript packages or existing jsconfig.json?</summary>
 
-Run `npm run build` if configured. With standard Next.js settings this checks types. If the build skips type checks, use the project’s type-check script or `npx tsc --noEmit` with TypeScript installed locally. Fix errors before converting more files.
+If Next.js couldn’t install the required packages, install them and retry.
 
-Review the rename, `tsconfig.json`, package and lockfile changes in Git. Next.js regenerates `next-env.d.ts`. Leave it unedited and ignored.
+```bat
+npm install --save-dev typescript @types/react @types/node
+```
+
+If using `jsconfig.json`, transfer `compilerOptions.paths` and any required base path to `tsconfig.json`. Check imports before removing the old config.
+
+</details>
+
+## 3. Check types
+
+```bat
+npm run build
+```
+
+Fix reported errors. If the build skips type checks, run the project’s type-check script or `npx tsc --noEmit` with TypeScript installed. Leave generated `next-env.d.ts` ignored.
 
 [Next.js TypeScript setup](https://nextjs.org/docs/app/api-reference/config/typescript)

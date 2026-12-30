@@ -1,38 +1,41 @@
 # Clone a repository
 
-[Handbook](../README.md) / GitHub Basics
+[Handbook](../README.md) · Use this for **a new local copy**. Have your files already? [Connect the folder](Connect%20to%20an%20Existing%20Remote.md).
 
-Clone when a repository exists on GitHub and you want **a separate working copy with history**. To upload files you already have, [connect your folder](Connect%20to%20an%20Existing%20Remote.md). To update an existing clone, use **Fetch origin** in Desktop or `git fetch origin` to see remote changes.
+## 1. Open the parent folder
 
-## Choose a location
+For `D:\Projects\My Project`, open [Command Prompt](../Using%20the%20Terminal.md) in `D:\Projects`.
 
-Start in the [parent folder](../Using%20the%20Terminal.md) that should contain the copy. If the goal is `D:\Projects\My Project`, start in `D:\Projects`. Run `git rev-parse --show-toplevel` there. A “not a git repository” message is expected outside other projects. If a root prints, choose another parent to avoid [nesting repos](Fix%20an%20Embedded%20Repository.md).
+```bat
+git rev-parse --show-toplevel
+```
 
-On GitHub, select **Code → HTTPS** and copy the URL. HTTPS is convenient for a first setup. Choose **SSH** if you already have a key configured. Private repos require read access. If you only need the files once, **Download ZIP** skips Git history and the remote link.
+**“Not a git repository” is expected.** If a path prints, choose a parent outside that repo to avoid nesting.
 
-## Command Prompt
+## 2. Clone once
 
-With Git installed, replace the URL. Choose one command.
-
-- **Use the repository name** for the new folder by running `git clone https://github.com/OWNER/REPO.git`. Enter it with `cd REPO`, replacing `REPO` with the actual name.
-- **Pick a local folder name** by supplying it after the URL. It can differ from GitHub’s name. Choose a new or empty folder.
+Copy **GitHub → Code → HTTPS**. Replace the URL and choose a new or empty folder. Private repos require read access.
 
 ```bat
 git clone https://github.com/OWNER/REPO.git "My Project"
 ```
 
-After the second option succeeds, run `cd "My Project"`. If Git says the destination already exists and has files, stop and inspect it. Choose a different folder for a separate copy.
+Omit `"My Project"` to use the repo name instead. Adjust the next path to match.
+
+## 3. Verify the copy
 
 ```bat
-git rev-parse --show-toplevel
-git remote get-url origin
-git status --short --branch
+cd "My Project" && git remote get-url origin && git status -sb
 ```
 
-**Verify** that the root and URL are what you chose. A normal clone sets up `origin` and tracks the remote’s default branch. An empty repository has no commits to check out yet.
+Check the URL and branch. If cloning failed, inspect the destination before retrying.
 
-## GitHub Desktop alternative
+<details>
+<summary>GitHub Desktop or ZIP</summary>
 
-Select **File → Clone repository → URL**. Paste the URL, check that **Local path** shows the full destination including the new folder exactly once, then click **Clone**. Check **Repository → Show in Explorer** to confirm the location.
+- **Desktop** — **File → Clone repository → URL**. Paste the URL. Check **Local path** includes the new folder exactly once. Click **Clone**.
+- **Code → Download ZIP** — just the files, without Git history or a remote connection.
+
+</details>
 
 [Git clone](https://git-scm.com/docs/git-clone) · [GitHub Desktop cloning](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)

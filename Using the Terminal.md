@@ -1,50 +1,57 @@
-# Using the terminal on Windows
+# Windows terminal basics
 
-[Handbook](README.md) / Getting started
+[Handbook](README.md)
 
-## Do I need to type a path?
+**Fastest way** — Open the folder in File Explorer. Type `cmd` in the address bar and press **Enter**. You’re already there. Skip `cd`.
 
-If the prompt already shows the right folder, **skip `cd`**. Otherwise, open that folder in File Explorer, click the address bar, type `cmd` and press **Enter**. This opens Command Prompt there. You can also change folders in a terminal you already have open.
+## 1. Pick the folder
 
-Suppose the project is `D:\Projects\Developer Handbook`. Replace this example with your own path. Quote paths containing spaces. Run **one** of the following options.
+| Task | Open |
+| --- | --- |
+| Create or clone a new project | Parent, e.g. `D:\Projects` |
+| Publish or edit an existing project | Project itself, e.g. `D:\Projects\My Project` |
+| Run npm | Folder with `package.json` |
+| Configure Unity | Folder with `Assets`, `Packages` and `ProjectSettings` |
 
-| Situation | Command Prompt | PowerShell |
-| --- | --- | --- |
-| Show the current folder | `cd` | `Get-Location` |
-| Go there from anywhere | `cd /d "D:\Projects\Developer Handbook"` | `Set-Location -LiteralPath "D:\Projects\Developer Handbook"` |
-| Already in `D:\Projects` | `cd "Developer Handbook"` | `cd "Developer Handbook"` |
-| Go up one level | `cd ..` | `cd ..` |
-| List files including hidden items | `dir /a` | `Get-ChildItem -Force` |
+## 2. Already have a terminal open?
 
-In Command Prompt, `/d` changes drives too. If `cd` fails, stop and check the path. Later commands would still run in the previous folder.
+Replace the example path. Quotes handle spaces. Choose one block.
 
-## Which folder does a guide mean?
-
-```text
-D:\Projects\                      parent
-    Developer Handbook\           project root
-        .git\                     local Git history and settings
-        README.md                 file in the root
-        GitHub Basics\            subfolder
-```
-
-- **Parent** means the folder that will contain a new project. A command such as `git clone URL "Developer Handbook"` creates the child for you.
-- **Project root** means the existing project folder. For npm, look for the app’s `package.json`. For Unity, look for `Assets`, `Packages` and `ProjectSettings` together. In a repository with multiple apps these can be below the Git root.
-- **Relative paths** start where you are. `.` means here and `..` means the parent. From the root, `git add -- "GitHub Basics/Clone a Repository.md"` stages one file. The `--` separates Git options from file names.
-
-For multiple commands, change folders once. For one Git command from elsewhere, use `-C` with a path. Your terminal stays where it was.
+**Command Prompt** — `/d` also switches drives.
 
 ```bat
-git -C "D:\Projects\Developer Handbook" status
+cd /d "D:\Projects\My Project" && dir /a
 ```
 
-## Reading the examples
+**PowerShell**
 
-Use Command Prompt for blocks marked `bat`. Most `git` and `npm` commands also work in PowerShell. If PowerShell blocks `npm.ps1` or `npx.ps1`, use `npm.cmd` or `npx.cmd`. Code blocks marked `css`, `js` or `tsx` belong in files. Replace example names, paths and URLs before running commands. Run one step at a time, read the output and stop on unexpected errors. Press **Q** to leave a Git diff or log viewer.
+```powershell
+Set-Location -LiteralPath "D:\Projects\My Project"
+Get-ChildItem -Force
+```
+
+**One Git command from anywhere** — `-C` leaves your terminal where it is.
+
+```bat
+git -C "D:\Projects\My Project" status
+```
+
+| Shortcut | Meaning |
+| --- | --- |
+| `cd "My Project"` | Enter a child folder |
+| `cd ..` | Go up one level |
+| `.` | Current folder |
+| `Q` | Exit Git’s log or diff viewer |
+| **Ctrl+C** | Stop a running server |
+
+**Stop if a command fails.** In Command Prompt, `&&` runs the next command only after success. In Windows PowerShell, run those commands separately. If PowerShell blocks npm scripts, use `npm.cmd` or `npx.cmd`.
 
 ## Git setup, only as needed
 
-Install [Git for Windows](https://git-scm.com/downloads/win) for terminal workflows. Check your identity inside the repository before committing.
+<details>
+<summary>Check Git and set your commit name or email</summary>
+
+Install [Git for Windows](https://git-scm.com/downloads/win). In your repo, check your settings.
 
 ```bat
 git --version
@@ -52,13 +59,33 @@ git config --get user.name
 git config --get user.email
 ```
 
-If missing or incorrect, replace the examples below. These settings apply to the current repo. Add `--global` after `config` only if you want the same defaults for all your repositories. Commits record this email. For privacy, copy your GitHub-provided address from [email settings](https://github.com/settings/emails) before committing.
+Only change missing or incorrect values. Replace both examples. Commits expose your email, so consider a [GitHub no-reply address](https://github.com/settings/emails).
 
 ```bat
 git config user.name "Your Name"
 git config user.email "you@example.com"
 ```
 
-Commit identity and GitHub sign-in are separate. For HTTPS, follow Git’s sign-in prompt when it needs access. If you choose a `gh` workflow, install [GitHub CLI](https://cli.github.com/), check `gh auth status` and run `gh auth login` if needed. Choose GitHub.com and browser login for a typical personal account. You can use Git and the GitHub website without installing `gh`.
+These settings apply to this repo. Add `--global` after `config` for account-wide defaults.
+
+</details>
+
+<details>
+<summary>Sign in to GitHub</summary>
+
+For HTTPS, follow Git’s sign-in prompt. Only `gh` commands need [GitHub CLI](https://cli.github.com/).
+
+```bat
+gh auth status
+```
+
+If signed out, run this and choose GitHub.com and browser login.
+
+```bat
+gh auth login
+```
+
+</details>
+
 
 [Command Prompt cd](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cd) · [PowerShell Set-Location](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location) · [Git options](https://git-scm.com/docs/git) · [Commit email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
