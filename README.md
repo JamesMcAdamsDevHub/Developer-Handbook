@@ -11,6 +11,7 @@
 | Local files **and** a GitHub repo, even an empty one | [Connect to an existing remote](GitHub%20Basics/Connect%20to%20an%20Existing%20Remote.md) |
 | A GitHub repo only | [Clone a local copy](GitHub%20Basics/Clone%20a%20Repository.md) |
 | No files or repo yet | [Start from scratch](GitHub%20Basics/Create%20and%20Publish%20a%20Repository.md) |
+| A project I want to show or share | [Choose a license](GitHub%20Basics/Choose%20a%20License.md) |
 | A change to develop separately | [Create and merge a branch](GitHub%20Basics/Create%20and%20Merge%20a%20Branch.md) |
 | An embedded repository warning | [Undo a nested clone](GitHub%20Basics/Fix%20an%20Embedded%20Repository.md) |
 
